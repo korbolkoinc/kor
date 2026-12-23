@@ -6,6 +6,7 @@ mod codegen;
 mod conformance;
 mod layers;
 mod seed;
+mod spec_check;
 
 use std::path::{Path, PathBuf};
 use std::process::ExitCode;
@@ -22,6 +23,7 @@ fn main() -> ExitCode {
     let result = match arguments.first().map(String::as_str) {
         Some("codegen") => codegen::run(&arguments[1..]),
         Some("check-layers") => layers::run(),
+        Some("check-spec") => spec_check::run(&workspace_root()),
         Some("conformance") => conformance::run(&arguments[1..]),
         Some("bootstrap") => bootstrap::bootstrap(&workspace_root()).map(|_| ()),
         Some("promote-seed") => {
@@ -36,7 +38,7 @@ fn main() -> ExitCode {
         }
         _ => {
             eprintln!(
-                "usage: cargo xtask <codegen [--check]|check-layers|conformance [--stage1 [--report] [--positive-only] [--jobs N]]|bootstrap|promote-seed [--from-genesis]|fmt-kor1 [--check]>"
+                "usage: cargo xtask <codegen [--check]|check-layers|check-spec|conformance [--stage1 [--report] [--positive-only] [--jobs N]]|bootstrap|promote-seed [--from-genesis]|fmt-kor1 [--check]>"
             );
             return ExitCode::from(2);
         }
