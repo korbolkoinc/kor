@@ -1,0 +1,153 @@
+# KOR dil özellikleri: etkin yüzey ve emekli tasarımlar.
+#
+# `[retired]` bu dosyanın tek istisnasıdır: emekli adlar yalnız burada
+# anılabilir. Her emekli kayıt `replaced_by` (güncel yüzey) ve `spec_rule`
+# (bağlayıcı hüküm) taşır. Normatif dil belgelerinde emekli ad geçmez.
+schema = "kor.features.v1"
+
+[[active]]
+name = "struct"
+spec_rule = "TYP-STRUCT-003"
+
+[[active]]
+name = "class"
+spec_rule = "TYP-CLASS-004"
+
+[[active]]
+name = "linear class"
+spec_rule = "TYP-CLASS-LINEAR-005"
+
+[[active]]
+name = "pinned class"
+spec_rule = "TYP-CLASS-PINNED-006"
+
+[[active]]
+name = "enum"
+spec_rule = "TYP-ENUM-007"
+
+[[active]]
+name = "enum common"
+spec_rule = "TYP-ENUM-COMMON-008"
+
+[[active]]
+name = "union"
+spec_rule = "TYP-UNION-009"
+
+[[active]]
+name = "distinct struct"
+spec_rule = "TYP-DISTINCT-010"
+
+[[active]]
+name = "forward"
+spec_rule = "TYP-FORWARD-013"
+
+[[active]]
+name = "extend"
+spec_rule = "TYP-EXTEND-014"
+
+[[active]]
+name = "sealed interface"
+spec_rule = "TYP-SEALED-015"
+
+[[active]]
+name = "capability slice T.{m}"
+spec_rule = "TYP-SLICE-016"
+
+[[active]]
+name = "dyn T.{...}"
+spec_rule = "TYP-DYN-017"
+
+[[active]]
+name = "pure algebraic operators"
+spec_rule = "TYP-OPERATOR-018"
+
+[[active]]
+name = "realm"
+spec_rule = "EFF-REALM-009"
+
+[[active]]
+name = "hold / release"
+spec_rule = "EFF-HOLD-010"
+
+[[active]]
+name = "defer / errdefer"
+spec_rule = "CTL-DEFER-009"
+
+[[active]]
+name = "str / String / FixedString / OsStr / CStr"
+spec_rule = "LEX-TEXT-010"
+
+[[active]]
+name = "interpolation $... / $$..."
+spec_rule = "LEX-INTERP-013"
+
+[[active]]
+name = "tagged templates"
+spec_rule = "LEX-TEMPLATE-014"
+
+[[active]]
+name = "four-mode arithmetic operators"
+spec_rule = "LEX-ARITH-009"
+
+[[active]]
+name = "RawParts linear ownership"
+spec_rule = "OWN-RAWPARTS-012"
+
+[[active]]
+name = "lens ::"
+spec_rule = "TYP-LENS-022"
+
+[[retired]]
+name = "okdefer"
+replaced_by = "defer / errdefer"
+spec_rule = "CTL-DEFER-009"
+
+[[retired]]
+name = "open class"
+replaced_by = "final class + extend / forward bileşimi"
+spec_rule = "TYP-CLASS-004"
+
+[[retired]]
+name = "C3 mixin"
+replaced_by = "forward + extend + bileşim (kalıtım yok)"
+spec_rule = "TYP-FORWARD-013"
+
+[[retired]]
+name = "@profile(...)"
+replaced_by = "bağımsız sözleşme eksenleri: runtime, trap, alloc, forbids, realm"
+spec_rule = "ABI-PKG-010"
+
+[[retired]]
+name = "legacy effect row ! Alloc + Fs"
+replaced_by = "uses { ... } (efektler) ve ! E1 | E2 (hatalar)"
+spec_rule = "EFF-USES-002"
+
+[[retired]]
+name = "poly<I<...>>"
+replaced_by = "T.{m} statik dilim / dyn T.{...} dinamik kutu"
+spec_rule = "TYP-SLICE-016"
+
+[[retired]]
+name = "5-macro family / quote / Code<T> / @generates"
+replaced_by = "meta for + etiketli şablon + tipli meta type StructBuilder + :: lens"
+spec_rule = "LEX-TEMPLATE-014"
+
+[[retired]]
+name = "numeric Mutex<T, rank>"
+replaced_by = "tek-bit Lock efekti + Mutex.withLock / withLockPair + hold / release"
+spec_rule = "CON-LOCK-006"
+
+[[retired]]
+name = "@arith(.wrap / .sat)"
+replaced_by = "açık +% / +| / +? operatör yazımı"
+spec_rule = "LEX-ARITH-009"
+
+[[retired]]
+name = "dec128 builtin"
+replaced_by = "std.decimal.Dec128 + dec\"...\" etiketli şablonu"
+spec_rule = "TYP-DECIMAL-012"
+
+[[retired]]
+name = "out parameter mode"
+replaced_by = "in / inout / move + T? veya T ! Err dönüşü"
+spec_rule = "OWN-MODES-002"

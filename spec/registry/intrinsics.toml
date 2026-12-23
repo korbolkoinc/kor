@@ -1,0 +1,182 @@
+# KOR içselleri (intrinsics) kaydı.
+#
+# `@intrinsic("...")` yalnız burada listelenen adlarla kullanılabilir; bilinmeyen
+# veya hatalı ad E0622 (InvalidIntrinsic) üretir. `module` bildirimin sahibi olan
+# modüldür, `effect` çağrının efekt kümesine kattığı bitten gelir (bkz.
+# effects.toml); `none` saf işlemdir. `status` değerleri: active, planned.
+schema = "kor.intrinsics.v1"
+
+[[intrinsic]]
+name = "atomic.fence"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.compiler_fence"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.load"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.store"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.swap"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.cas_strong"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.cas_weak"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_add"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_sub"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_and"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_or"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_xor"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_nand"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_min"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.fetch_max"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.ptr_load"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.ptr_store"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.ptr_swap"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.ptr_cas_strong"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "atomic.ptr_cas_weak"
+module = "core.atomic"
+effect = "Atomic"
+status = "active"
+
+[[intrinsic]]
+name = "cpu.spin_hint"
+module = "core.atomic"
+effect = "none"
+status = "active"
+
+[[intrinsic]]
+name = "thread.spawn"
+module = "core.task"
+effect = "Spawn"
+status = "active"
+
+[[intrinsic]]
+name = "str.from_utf8_unchecked"
+module = "core.text"
+effect = "none"
+status = "active"
+note = "Yalnız çağıranın UTF-8 geçerliliğini kanıtladığı raw bağlamda kullanılır."
+
+[[intrinsic]]
+name = "memCopy"
+module = "core.mem"
+effect = "none"
+status = "active"
+
+[[intrinsic]]
+name = "memMove"
+module = "core.mem"
+effect = "none"
+status = "active"
+
+[[intrinsic]]
+name = "memSet"
+module = "core.mem"
+effect = "none"
+status = "active"
+
+[[intrinsic]]
+name = "trap"
+module = "core.trap"
+effect = "none"
+status = "active"
+
+[[intrinsic]]
+name = "wasmMemorySize"
+module = "sys.wasm"
+effect = "none"
+status = "active"
+
+[[intrinsic]]
+name = "wasmMemoryGrow"
+module = "sys.wasm"
+effect = "none"
+status = "active"

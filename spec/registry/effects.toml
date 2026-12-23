@@ -1,0 +1,200 @@
+# KOR efekt kaydı (kanonik ad, bit ve alem tablosu).
+#
+# Bit numaraları `kor1/sema/effects/mask.kr` içindeki `FXM_*` sabitleriyle
+# birebirdir (0..16 dondurulmuştur). Yeni efektler yalnız boş bitlere eklenir;
+# mevcut bitler yeniden numaralandırılmaz.
+#
+# `Blocking`, `Unbounded`, `Nondeterministic` ve `Observability` efekt değil,
+# efektlerin taşıdığı özelliklerdir; `[[property]]` altında listelenirler.
+schema = "kor.effects.v1"
+
+[[property]]
+name = "Blocking"
+bit = 0
+
+[[property]]
+name = "Unbounded"
+bit = 1
+
+[[property]]
+name = "Nondeterministic"
+bit = 2
+
+[[property]]
+name = "Observability"
+bit = 3
+
+[[effect]]
+name = "Alloc.Heap"
+bit = 0
+family = "Alloc"
+properties = ["Unbounded"]
+status = "active"
+
+[[effect]]
+name = "Alloc.Frame"
+bit = 1
+family = "Alloc"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Fs.Read"
+bit = 2
+family = "Fs"
+properties = ["Blocking"]
+status = "active"
+
+[[effect]]
+name = "Fs.Write"
+bit = 3
+family = "Fs"
+properties = ["Blocking"]
+status = "active"
+
+[[effect]]
+name = "Net.Connect"
+bit = 4
+family = "Net"
+properties = ["Blocking"]
+status = "active"
+
+[[effect]]
+name = "Net.Listen"
+bit = 5
+family = "Net"
+properties = ["Blocking"]
+status = "active"
+
+[[effect]]
+name = "Io.Console"
+bit = 6
+family = "Io"
+properties = ["Blocking"]
+status = "active"
+
+[[effect]]
+name = "Clock"
+bit = 7
+family = "Clock"
+properties = ["Nondeterministic"]
+status = "active"
+
+[[effect]]
+name = "Rand"
+bit = 8
+family = "Rand"
+properties = ["Nondeterministic"]
+status = "active"
+
+[[effect]]
+name = "Env"
+bit = 9
+family = "Env"
+properties = ["Nondeterministic"]
+status = "active"
+
+[[effect]]
+name = "Spawn"
+bit = 10
+family = "Spawn"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Suspend"
+bit = 11
+family = "Suspend"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Foreign"
+bit = 12
+family = "Foreign"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Diag"
+bit = 13
+family = "Diag"
+properties = ["Observability"]
+status = "active"
+
+[[effect]]
+name = "MainThread"
+bit = 14
+family = "MainThread"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Lock"
+bit = 15
+family = "Lock"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Atomic"
+bit = 16
+family = "Atomic"
+properties = []
+status = "active"
+
+[[effect]]
+name = "Reclaim"
+bit = 17
+family = "Reclaim"
+properties = []
+status = "planned"
+note = "RFC-0017: heap ve OS kaynağı iadesi; `IAllocator.deallocate` bu yeteneği kullanır."
+
+[[effect]]
+name = "Net.Sim"
+bit = 18
+family = "Net"
+properties = []
+status = "planned"
+note = "Simüle ağ; `SimNet` aleminde kullanılır."
+
+# Fail-closed alemler (RFC-0017). `allow` bir üst kümedir: listede olmayan
+# her efekt yasaktır. `deny` yalnız `allow = [\"*\"]` fail-open kısaltmasında
+# anlamlıdır. `expr` alanı, önceki alemlerden türetilen küme cebiridir.
+[[realm]]
+name = "HardPure"
+allow = []
+
+[[realm]]
+name = "Pure"
+allow = ["Reclaim"]
+
+[[realm]]
+name = "Realtime"
+allow = ["Alloc.Frame", "Atomic"]
+
+[[realm]]
+name = "LockBody"
+allow = ["Alloc.Frame", "Atomic", "Reclaim"]
+
+[[realm]]
+name = "LockBodyPure"
+allow = ["Alloc.Frame", "Atomic"]
+
+[[realm]]
+name = "Lockstep"
+allow = ["Alloc.Frame", "Alloc.Heap", "Reclaim"]
+
+[[realm]]
+name = "Unsuspended"
+allow = ["*"]
+deny = ["Suspend", "Spawn"]
+
+[[realm]]
+name = "AudioDsp"
+expr = "Realtime & ~Atomic"
+
+[[realm]]
+name = "SimNet"
+expr = "Lockstep | { Net.Sim }"
